@@ -1172,7 +1172,6 @@
                 <button type="button" class="chip chip-audiofmt chip-colored" data-value="16 bits" style="--chip-c:#1a4fa0;border-color:#1a4fa0;color:#1a4fa0;"><span class="chip-aft-title">16 bits</span></button>
                 <button type="button" class="chip chip-audiofmt chip-colored" data-value="24 bits" style="--chip-c:#c9a84c;border-color:#c9a84c;color:#c9a84c;"><span class="chip-aft-title">24 bits</span></button>
                 <button type="button" class="chip chip-audiofmt chip-colored chip-master32" data-value="32 bits" style="--chip-c:#e8dba0;border-color:#e8dba0;color:#e8dba0;"><span class="chip-aft-title">32 bits</span></button>
-                <button type="button" class="chip chip-audiofmt chip-colored" data-value="DSD" title="DSD / SACD: 1 bit, 2.8 MHz o más" style="--chip-c:#e0605a;border-color:#e0605a;color:#e0605a;"><span class="chip-aft-title">DSD</span></button>
               </div>
               <input type="hidden" id="f-tasa" value=""/>
               </div>
@@ -1261,6 +1260,7 @@
                   <img id="peli-imax" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:6;"/>
                   <img id="peli-tasa" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:4;"/>
                   <img id="peli-formato" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:5;"/>
+                  <img id="peli-musica" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:4;"/>
                   <button onclick="clearPoster()" title="Quitar imagen" style="position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,0.7);border:1px solid var(--border);color:#fff;font-size:0.7rem;cursor:pointer;line-height:1;z-index:9;">✕</button>
                 </div>
                 <input type="file" id="f-image-file" accept="image/webp,image/jpeg,image/png" style="display:none" onchange="handleImageFile(this.files[0])"/>
@@ -1774,12 +1774,13 @@ const PELI_FILE_FOR = {
   },
   imax: { 'imax':'imax' },
   emision: { 'emision':'emision' },   // badges/emision/emision.png — capa entre la imagen de la URL y la portada principal
-  musica: { 'mp3':'mp3', '16-bits':'16-bits', '24-bits':'24-bits', '16-24-bits':'16-24-bits', 'wav-32-bits':'wav-32-bits' },   // sistema viejo (se puede borrar cuando todo esté migrado)
+  // badges/musica/: DSD (SACD) es UNA sola imagen completa (marco + encabezado): badges/musica/dsd.png. El resto de la carpeta es del sistema viejo.
+  musica: { 'dsd':'dsd', 'mp3':'mp3', '16-bits':'16-bits', '24-bits':'24-bits', '16-24-bits':'16-24-bits', 'wav-32-bits':'wav-32-bits' },
   // Música, sistema nuevo — dos capas independientes:
   //   tasa    (portada principal, como "fuente"): badges/tasa/320-kbps.png, 16-bits.png, 24-bits.png, 32-bits.png, 16-24-bits.png
   //   formato (encabezado, como "calidad"):       badges/formato/mp3.png, mp4.png, flac.png, alac.png, wav.png
-  tasa:    { '320-kbps':'320-kbps', '16-bits':'16-bits', '24-bits':'24-bits', '32-bits':'32-bits', '16-24-bits':'16-24-bits', 'dsd':'dsd' },
-  formato: { 'mp3':'mp3', 'mp4':'mp4', 'flac':'flac', 'alac':'alac', 'wav':'wav', 'dsd':'dsd' },
+  tasa:    { '320-kbps':'320-kbps', '16-bits':'16-bits', '24-bits':'24-bits', '32-bits':'32-bits', '16-24-bits':'16-24-bits' },
+  formato: { 'mp3':'mp3', 'mp4':'mp4', 'flac':'flac', 'alac':'alac', 'wav':'wav' },
 };
 
 // Formato(s) de audio activos (ej: "Lossless 16-bit, Hi-Res 24-bit") -> qué cinta de
@@ -1805,11 +1806,10 @@ function musicaBadgeKey() {
 //   (el detalle exacto queda en la descripción).
 // Formato (uno solo): MP3 | MP4 (archivos M4A/MP4/AAC con pérdida) | FLAC | ALAC | WAV.
 // Ojo: un .m4a puede ser AAC (con pérdida → MP4) o ALAC (sin pérdida → ALAC); si el texto dice ALAC, manda ALAC.
-const MUSICA_FORMATO_KEY = { 'MP3':'mp3', 'MP4':'mp4', 'FLAC':'flac', 'ALAC':'alac', 'WAV':'wav', 'DSD':'dsd' };
+const MUSICA_FORMATO_KEY = { 'MP3':'mp3', 'MP4':'mp4', 'FLAC':'flac', 'ALAC':'alac', 'WAV':'wav' };   // DSD no está aquí: usa su imagen completa (ver musicaCapasFromMovieData)
 const _lista = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
 function musicaTasaKeyFromList(list) {
   const has = v => list.includes(v);
-  if (has('DSD')) return 'dsd';          // DSD (SACD): 1 bit, 2.8 / 5.6 / 11.2 MHz — nivel propio
   if (has('32 bits')) return '32-bits';
   if (has('16 bits') && has('24 bits')) return '16-24-bits';
   if (has('24 bits')) return '24-bits';
@@ -1855,7 +1855,9 @@ function musicaCamposFromItem(m) {
 // Claves de archivo de las dos cintas: { tasa: '24-bits', formato: 'flac' }
 function musicaCapasFromMovieData(m) {
   const c = musicaCamposFromItem(m);
-  return { tasa: musicaTasaKeyFromList(_lista(c.tasa)), formato: MUSICA_FORMATO_KEY[c.formato] || null };
+  // DSD (SACD): UNA sola imagen completa (marco + encabezado) en badges/musica/dsd.png; no usa Tasa de bits ni cintas separadas
+  if (c.formato === 'DSD') return { tasa: null, formato: null, completa: 'dsd' };
+  return { tasa: musicaTasaKeyFromList(_lista(c.tasa)), formato: MUSICA_FORMATO_KEY[c.formato] || null, completa: null };
 }
 // Compatibilidad: sigue guardando el campo viejo audioFormat para que index/detalle/música actuales no se rompan
 function musicaAudioFormatLegacy(tasaStr, formato) {
@@ -1865,8 +1867,8 @@ function musicaAudioFormatLegacy(tasaStr, formato) {
     else if (t === '16 bits') out.push('Lossless 16-bit');
     else if (t === '24 bits') out.push('Hi-Res 24-bit');
     else if (t === '32 bits') out.push('Master 32-bit');
-    else if (t === 'DSD') out.push('Hi-Res 24-bit');   // compatibilidad con el campo viejo audioFormat
   });
+  if (!out.length && formato === 'DSD') out.push('Hi-Res 24-bit');   // compatibilidad con el campo viejo audioFormat
   if (!out.length && formato === 'MP3') out.push('MP3');
   if (!out.length && formato === 'MP4') out.push('AAC');
   return out.join(', ');
@@ -2745,7 +2747,7 @@ function autoRellenarTodo() {
     const conPerdida = formatoDet === 'MP3' || formatoDet === 'MP4' || (!formatoDet && /\b\d{2,3}\s*KBPS\b/.test(musicaUp));
     const tasasDet = [];
     if (formatoDet === 'DSD') {
-      tasasDet.push('DSD');                 // DSD tiene su propio botón de Tasa de bits (no usa 16/24/32 bits)
+      // DSD (SACD) no usa Tasa de bits: queda sin marcar y la portada usa su imagen completa (badges/musica/dsd.png)
     } else if (conPerdida) {
       tasasDet.push('320 kbps');            // cualquier tasa con pérdida (320, 256, 192, 128…) usa este botón
     } else {
@@ -4228,11 +4230,12 @@ function updatePeliBadgePreview() {
   const _tf = document.getElementById('f-tasa')?.value || '', _ff = document.getElementById('f-musicformat')?.value || '';
   const tasaKey = (esMusica && !isLegacyCover) ? musicaTasaKeyFromList(_lista(_tf)) : null;
   const formatoKey = (esMusica && !isLegacyCover) ? (MUSICA_FORMATO_KEY[_ff] || null) : null;
+  const dsdKey = (esMusica && !isLegacyCover && _ff === 'DSD') ? 'dsd' : null;   // DSD: una sola imagen completa en badges/musica/
   // EMISIÓN: capa propia entre la imagen de la URL (abajo) y la portada principal (arriba); no se dibuja en portadas ya diseñadas
   layers.emision = (!isLegacyCover && document.getElementById('f-emision')?.value) ? 'emision' : null;
   // El marco de "fuente" (películas/series) y el de "música" recortan la foto al mismo
   // hueco real del marco → misma clase has-frame para ambos casos.
-  const anyFuente = !isLegacyCover && (!!layers.fuente || !!tasaKey);
+  const anyFuente = !isLegacyCover && (!!layers.fuente || !!tasaKey || !!dsdKey);
 
   imgPreview.classList.toggle('has-frame', anyFuente);
   imgPreview.classList.toggle('img-contain-music', esMusica && !isLegacyCover);
@@ -4258,7 +4261,7 @@ function updatePeliBadgePreview() {
   });
 
   // Música: dos cintas independientes → portada principal por Tasa de bits (badges/tasa/) y encabezado por Formato (badges/formato/)
-  [['peli-tasa', 'tasa', tasaKey], ['peli-formato', 'formato', formatoKey]].forEach(([id, cat, key]) => {
+  [['peli-tasa', 'tasa', tasaKey], ['peli-formato', 'formato', formatoKey], ['peli-musica', 'musica', dsdKey]].forEach(([id, cat, key]) => {
     const el = document.getElementById(id);
     if (!el) return;
     const path = key ? peliBadgePath(cat, key) : '';
@@ -4564,11 +4567,11 @@ function renderList(resetPage) {
     // películas/series), así que la cinta de audio (FLAC, 16-BIT, etc.) para
     // música se calcula aparte acá, igual que hace el preview del formulario.
     const musicaCapas = isPureMusicCoverAdmin(m) ? musicaCapasFromMovieData(m) : null;
-    const tieneMarco = !!(peliBadges && peliBadges.fuente) || !!(musicaCapas && musicaCapas.tasa);
+    const tieneMarco = !!(peliBadges && peliBadges.fuente) || !!(musicaCapas && (musicaCapas.tasa || musicaCapas.completa));
     const _capa = (cat, key) => { if (!key) return ''; const path = peliBadgePath(cat, key); return path ? `<img class="movie-item-badge-overlay" src="${path}" alt="" onerror="this.style.display='none'"/>` : ''; };
     const badgeLayersHtml = ((m.emision && (peliBadges || musicaCapas)) ? _capa('emision', 'emision') : '')   // EMISIÓN: la capa más baja (justo sobre la imagen)
       + (peliBadges ? ['idioma','fuente','calidad','hdr','streaming','imax'].map(cat => _capa(cat, peliBadges[cat])).join('') : '')
-      + (musicaCapas ? _capa('tasa', musicaCapas.tasa) + _capa('formato', musicaCapas.formato) : '');
+      + (musicaCapas ? _capa('tasa', musicaCapas.tasa) + _capa('formato', musicaCapas.formato) + _capa('musica', musicaCapas.completa) : '');
     return `
     <div class="movie-item">
       <div class="movie-item-poster-wrap">
@@ -5435,7 +5438,7 @@ function privadoPosterHtml(item, sizeClass) {
   const esMusica = isPureMusicCoverAdmin({ type: refType, legacyCover: legacy });
   const musicaCapas = esMusica ? musicaCapasFromMovieData(Object.assign({ title: item.titulo, masInfo: item.masInfo }, _cm || item)) : null;
   const badges = (legacy || esMusica) ? null : getPrivadoBadgeKeys(item);
-  const tieneMarco = !!(badges && badges.fuente) || !!(musicaCapas && musicaCapas.tasa);
+  const tieneMarco = !!(badges && badges.fuente) || !!(musicaCapas && (musicaCapas.tasa || musicaCapas.completa));
   const layer = (cat, key) => {
     if (!key) return '';
     const path = peliBadgePath(cat, key);
@@ -5443,7 +5446,7 @@ function privadoPosterHtml(item, sizeClass) {
   };
   const badgeLayersHtml = ((_cm && _cm.emision && (badges || musicaCapas)) ? layer('emision', 'emision') : '')
     + (badges ? ['idioma','fuente','calidad','hdr','streaming','imax'].map(cat => layer(cat, badges[cat])).join('') : '')
-    + (musicaCapas ? layer('tasa', musicaCapas.tasa) + layer('formato', musicaCapas.formato) : '');
+    + (musicaCapas ? layer('tasa', musicaCapas.tasa) + layer('formato', musicaCapas.formato) + layer('musica', musicaCapas.completa) : '');
   const sqBg = esMusica ? posterSquareBgHtmlAdmin({ type: refType, legacyCover: legacy, image: item.imagen }, true) : '';
   const npFallback = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='62'%3E%3Crect fill='%23161b24' width='108' height='62'/%3E%3C/svg%3E`;
   return `
