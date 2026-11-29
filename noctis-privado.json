@@ -10144,5 +10144,34 @@
     "emision": false,
     "legacyCover": false,
     "catalogSlug": "seeking-a-friend-for-the-end-of-the-world-original-motion-picture-soundtrack-various-artists-2012-album-flac-16-bits-441-khz"
+  },
+  {
+    "id": "1984-van-halen-1984-sacd-2026-mfsl-remaster-dsd-mx2hzstp-totlzm",
+    "titulo": "1984 - Van Halen (1984) [SACD] [2026 MFSL Remaster] DSD",
+    "imagen": "https://i.discogs.com/bs1rSYqRknJi5YvX7lIUSSl30YxFwLTueYhhOwk1QYA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3Mzc5/NzAwLTE3ODEwNjQw/NzktNTQxMS5qcGVn.jpeg",
+    "masInfo": "Audio: DSD, 2 canales (estéreo), 1 bit, 2.8 MHz\nCalidad: DSD\nResolución: N/A (Álbum Musical)\nFormato: ISO / DSF\nTamaño: 1.37 GB\nSubtítulos: N/A",
+    "enlaces": [
+      {
+        "etiqueta": "drive",
+        "url": "https://drive.google.com/file/d/1n4vI1unksSR-EgAwvLWDPqrJsPg6_ywP"
+      }
+    ],
+    "fecha": "29 Noviembre 2026",
+    "detalleUrl": "https://noctis1111.github.io/NoctisMovies/detalle.html?id=1984-van-halen-1984-sacd-2026-mfsl-remaster-dsd&cat=musica",
+    "descargado": false,
+    "originalTitle": "1984",
+    "year": "1984",
+    "country": "",
+    "duration": "33 min (Total)",
+    "genre": "Hard rock, Rock, Heavy metal",
+    "description": "Gira en torno a 1984, el sexto álbum de estudio de la banda estadounidense de hard rock Van Halen, lanzado en enero de 1984, reconocido por su innovador uso de sintetizadores y por consolidar a la agrupación en la cima del rock mundial con éxitos icónicos como \"Jump\" y \"Panama\".",
+    "type": "Música",
+    "audioFormat": "Hi-Res 24-bit",
+    "tasa": "",
+    "musicFormat": "DSD",
+    "imax": "",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "1984-van-halen-1984-sacd-2026-mfsl-remaster-dsd"
   }
 ]
