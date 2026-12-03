@@ -3459,6 +3459,7 @@ function submitForm() {
       tasa: data.tasa || '',
       musicFormat: data.musicFormat || '',
       imax: data.imax || '',            // la página privada dibuja la cinta IMAX y filtra por IMAX
+      password: data.password || '',    // contraseña de los archivos: la página privada la muestra en el detalle
       emision: !!data.emision,          // y la cinta/filtro EMISIÓN (en el admin además ancla arriba)
       legacyCover: !!data.legacyCover,
       catalogSlug: data.slug || '',
@@ -5417,6 +5418,7 @@ function sincronizarPrivadoConCatalogo() {
     if ((m.tasa || '') !== (item.tasa || ''))                 { item.tasa = m.tasa || ''; cambios++; }
     if ((m.imax || '') !== (item.imax || ''))                 { item.imax = m.imax || ''; cambios++; }
     if (!!m.emision !== !!item.emision)                       { item.emision = !!m.emision; cambios++; }
+    if ((m.password || '') !== (item.password || ''))         { item.password = m.password || ''; cambios++; }
     if ((m.musicFormat || '') !== (item.musicFormat || ''))   { item.musicFormat = m.musicFormat || ''; cambios++; }
     if (!!m.legacyCover !== !!item.legacyCover)               { item.legacyCover = !!m.legacyCover; cambios++; }
     CAMPOS_FICHA.forEach(c => { if (m[c] && String(m[c]).trim() && item[c] !== m[c]) { item[c] = m[c]; cambios++; } });
