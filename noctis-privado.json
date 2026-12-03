@@ -10423,5 +10423,63 @@
     "emision": false,
     "legacyCover": false,
     "catalogSlug": "scott-pilgrim-vs-the-world-original-motion-picture-soundtrack-expanded-edition-varios-artistas-2021-album-flac-16-bits-441-khz"
+  },
+  {
+    "id": "el-ultimo-de-los-mohicanos-1992-web-dl-1080p-dual-latino-ingles-mx5b0lqd-9up99d",
+    "titulo": "El último de los mohicanos (1992) WEB-DL 1080p Dual Latino-Inglés",
+    "imagen": "https://media.themoviedb.org/t/p/w500_and_h282_face/lrWD0sBZCosmTQZDkB5h4vifLhd.jpg",
+    "masInfo": "Audio: Español Latino, Inglés\nCalidad: WEB-DL\nResolución: 1920 × 818\nFormato: MKV\nTamaño: 2.44 GB\nCodec: H264\nSubtítulos: Español",
+    "enlaces": [
+      {
+        "etiqueta": "mediafire",
+        "url": "https://www.mediafire.com/file/3znssniszjmw9u4/E.+ú.+d.+l.+m..mkv/file"
+      }
+    ],
+    "fecha": "1 Diciembre 2026",
+    "detalleUrl": "https://noctis1111.github.io/NoctisMovies/detalle.html?id=el-ultimo-de-los-mohicanos-1992-web-dl-1080p-dual-latino-ingles",
+    "descargado": false,
+    "originalTitle": "The Last of the Mohicans",
+    "year": "1992",
+    "country": "Estados Unidos",
+    "duration": "112 min.",
+    "genre": "Aventura, Acción, Romance",
+    "description": "Gira en torno a el año 1757, hace tres años que franceses e ingleses luchan en tierras norteamericanas. Mientras que los franceses cuentan con el apoyo de los nativos, los ingleses reclutan a los colonos blancos. Hawkeye -Ojo de halcón- (Daniel Day-Lewis) es un hombre blanco que fue adoptado por los indios mohicanos. Tras salvar de una emboscada de los hurones a Cora Munro (Madeleine Stowe) y a su hermana pequeña Alice (Jodhi May), hijas de un oficial británico, las acompaña hasta el fuerte inglés William Henry, que está sufriendo el asedio de los franceses y los hurones.",
+    "type": "Película",
+    "audioFormat": "",
+    "tasa": "",
+    "musicFormat": "",
+    "imax": "",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "el-ultimo-de-los-mohicanos-1992-web-dl-1080p-dual-latino-ingles"
+  },
+  {
+    "id": "family-guy-the-peter-clause-2026-web-dl-1080p-dual-espanol-latino-ingles-mx6uxn1e-ob1z3a",
+    "titulo": "Family Guy The Peter Clause (2026) WEB-DL 1080p Dual Español Latino-Inglés",
+    "imagen": "https://media.themoviedb.org/t/p/w500_and_h282_face/57nG2nWHy8pCuKBuiNzx0chSF14.jpg",
+    "masInfo": "Audio: Español Latino E-AC3 5.1, Inglés E-AC3 5.1\nCalidad: WEB-DL\nResolución: 1920 × 1080\nFormato: MKV\nTamaño: 0.6 GB\nCodec: N/A\nSubtítulos: Español Latino, Inglés, Forzados",
+    "enlaces": [
+      {
+        "etiqueta": "transfer",
+        "url": "https://transfer.it/t/WcN1LK4l0aKS"
+      }
+    ],
+    "fecha": "2 Diciembre 2026",
+    "detalleUrl": "https://noctis1111.github.io/NoctisMovies/detalle.html?id=family-guy-the-peter-clause-2026-web-dl-1080p-dual-espanol-latino-ingles",
+    "descargado": false,
+    "originalTitle": "Family Guy The Peter Clause",
+    "year": "2026",
+    "country": "Estados Unidos",
+    "duration": "22m",
+    "genre": "Comedia, Animación",
+    "description": "Gira en torno a Peter y sus amigos compitiendo para convertirse en el Santa Claus oficial del pueblo de Quahog. Cuando Peter pierde la competencia, decide crear un espectáculo memorable en lugar de aceptarlo con madurez.",
+    "type": "Película",
+    "audioFormat": "",
+    "tasa": "",
+    "musicFormat": "",
+    "imax": "",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "family-guy-the-peter-clause-2026-web-dl-1080p-dual-espanol-latino-ingles"
   }
 ]
