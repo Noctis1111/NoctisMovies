@@ -1229,6 +1229,7 @@
                 <button type="button" class="chip" data-value="apple-tv-plus" style="border-color:#a8a8a8;color:#a8a8a8;">Apple TV+</button>
                 <button type="button" class="chip" data-value="vix" style="border-color:#00e6b8;color:#00e6b8;">ViX</button>
                 <button type="button" class="chip" data-value="movies-anywhere" style="border-color:#4d7be0;color:#4d7be0;">Movies Anywhere</button>
+                <button type="button" class="chip" data-value="hulu" style="border-color:#1ce783;color:#1ce783;">Hulu</button>
               </div>
               <input type="hidden" id="f-streaming" value=""/>
               </div>
@@ -1770,7 +1771,7 @@ const PELI_FILE_FOR = {
     'crunchyroll':'crunchyroll','disney-plus':'disney+','flow':'flow','hbo-max-old':'hbo max antiguo',
     'hbo-max-new':'hbo max nuevo','itunes':'itunes','max':'max','mubi':'mubi','netflix':'netflix',
     'paramount-plus':'paramount+','peacock':'peacock','prime-video':'primevideo','star-plus':'star+',
-    'apple-tv-plus':'tv+','vix':'vix','movies-anywhere':'movies anywhere',
+    'apple-tv-plus':'tv+','vix':'vix','movies-anywhere':'movies anywhere','hulu':'hulu',
   },
   imax: { 'imax':'imax' },
   emision: { 'emision':'emision' },   // badges/emision/emision.png — capa entre la imagen de la URL y la portada principal
@@ -1960,6 +1961,7 @@ function peliStreamingKey() {
   if (/STAR\s*\+/.test(t)) return 'star-plus';
   if (/CRUNCHYROLL/.test(t)) return 'crunchyroll';
   if (/\bFLOW\b/.test(t)) return 'flow';
+  if (/\bHULU\b/.test(t)) return 'hulu';
   if (/\bVIX\b/.test(t)) return 'vix';
   return null;
 }
@@ -1994,6 +1996,7 @@ function getPeliBadgeKeysFromMovie(m) {
   else if (/STAR\s*\+/.test(text)) streaming = 'star-plus';
   else if (/CRUNCHYROLL/.test(text)) streaming = 'crunchyroll';
   else if (/\bFLOW\b/.test(text)) streaming = 'flow';
+  else if (/\bHULU\b/.test(text)) streaming = 'hulu';
   else if (/\bVIX\b/.test(text)) streaming = 'vix';
   const fuenteKey = (m.source||'').toLowerCase() && PELI_FILE_FOR.fuente[(m.source||'').toLowerCase()] ? (m.source||'').toLowerCase() : null;
   // BLU-RAY / BLU-RAY 3D / DVD traen su logo impreso justo donde va la cinta de Calidad:
