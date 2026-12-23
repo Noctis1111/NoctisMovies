@@ -10838,5 +10838,65 @@
     "emision": false,
     "legacyCover": false,
     "catalogSlug": "soldado-universal-1992-2012-coleccion-brrip-1080p-dual-latino-ingles"
+  },
+  {
+    "id": "lassie-1943-2023-coleccion-web-dl-1080p-dual-latino-ingles-mxv5pnx3-8j5ods",
+    "titulo": "Lassie (1943-2023) Colección WEB-DL 1080p Dual Latino-Inglés",
+    "imagen": "https://image.tmdb.org/t/p/original/fScNBtKnglpz2F1OQchEqXsjaZB.jpg",
+    "masInfo": "Audio: Español Latino Dolby Digital, Inglés Dolby Digital, DTS-HD\nCalidad: WEB-DL\nResolución: 1920 × 1080\nFormato: MKV\nTamaño: 17.88 GB\nCodec: N/A\nSubtítulos: N/A",
+    "enlaces": [
+      {
+        "etiqueta": "1024terabox",
+        "url": "https://1024terabox.com/s/1uvXg-Zi3rrmMH6mlBRY2Tw"
+      }
+    ],
+    "fecha": "19 Diciembre 2026",
+    "detalleUrl": "https://noctis1111.github.io/NoctisMovies/detalle.html?id=lassie-1943-2023-coleccion-web-dl-1080p-dual-latino-ingles",
+    "descargado": false,
+    "originalTitle": "Lassie",
+    "year": "1943-2023",
+    "country": "Estados Unidos / Alemania",
+    "duration": "N/A",
+    "genre": "Aventura, Drama, Familia",
+    "description": "Gira en torno a las aventuras, la lealtad y el espíritu valiente de Lassie, una inteligente perra Collie, desde sus clásicas travesías para regresar junto a su familia y sus misiones en tiempos de guerra hasta sus modernas historias de rescate junto a su amigo Florian.",
+    "type": "Película",
+    "audioFormat": "",
+    "tasa": "",
+    "musicFormat": "",
+    "imax": "",
+    "password": "",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "lassie-1943-2023-coleccion-web-dl-1080p-dual-latino-ingles"
+  },
+  {
+    "id": "de-vuelta-a-casa-1993-1996-coleccion-web-dl-1080p-dual-latino-ingles-mxw6lp2s-wozg02",
+    "titulo": "De vuelta a casa (1993-1996) Colección WEB-DL 1080p Dual Latino-Inglés",
+    "imagen": "https://image.tmdb.org/t/p/original/4oe2U5rmzqCabCdQcBL8pukbN2t.jpg",
+    "masInfo": "Audio: Español Latino AAC LC 2.0 / Dolby Digital 2.0, Inglés AAC LC 2.0\nCalidad: WEB-DL\nResolución: 1920 × 1080\nFormato: MKV\nTamaño: 12.61 GiB\nCodec: H264\nSubtítulos: Español (Forzados / Completos), Inglés (SDH) / N/A",
+    "enlaces": [
+      {
+        "etiqueta": "1024terabox",
+        "url": "https://1024terabox.com/s/1vwGH6Oa0oYlmaMPnX4dOcQ"
+      }
+    ],
+    "fecha": "20 Diciembre 2026",
+    "detalleUrl": "https://noctis1111.github.io/NoctisMovies/detalle.html?id=de-vuelta-a-casa-1993-1996-coleccion-web-dl-1080p-dual-latino-ingles",
+    "descargado": false,
+    "originalTitle": "Homeward Bound: The Incredible Journey / Homeward Bound II: Lost in San Francisco",
+    "year": "1993-1996",
+    "country": "Estados Unidos",
+    "duration": "1 h 24 min / 1 h 25 min",
+    "genre": "Aventura, Comedia, Familia",
+    "description": "Gira en torno a un perro callejero, un bulldog y una gata que atraviesan entornos hostiles y ciudades para reencontrarse con su familia, primero regresando desde la naturaleza y luego intentando reunirse con ellos tras perder un vuelo en San Francisco.",
+    "type": "Película",
+    "audioFormat": "",
+    "tasa": "",
+    "musicFormat": "",
+    "imax": "",
+    "password": "",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "de-vuelta-a-casa-1993-1996-coleccion-web-dl-1080p-dual-latino-ingles"
   }
 ]
