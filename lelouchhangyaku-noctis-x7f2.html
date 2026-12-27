@@ -4362,8 +4362,13 @@ function privadoToMovie(item) {
   }
 
   return {
-    title: item.titulo, image: item.imagen, quality, audio, source,
-    hdr: '', streaming: '', descargaRaw: item.masInfo, masInfo: item.masInfo, type: tipoFinal, audioFormat,
+    title: item.titulo, image: item.imagen,
+    // Si el admin guardó la calidad/fuente/audio/HDR/streaming (campo presente, aunque esté vacío) se usan tal cual, igual que en
+    // index y detalle. Solo las entradas viejas que no traen esos campos se deducen del texto.
+    quality: (item.quality !== undefined) ? item.quality : quality,
+    audio:   (item.audio   !== undefined) ? item.audio   : audio,
+    source:  (item.source  !== undefined) ? item.source  : source,
+    hdr: item.hdr || '', streaming: item.streaming || '', descargaRaw: item.masInfo, masInfo: item.masInfo, type: tipoFinal, audioFormat,
     imax: item.imax, emision: !!item.emision, tasa: item.tasa, musicFormat: item.musicFormat,
     password: item.password || '',   // se muestra en el detalle (🔒 PASSWORD) cuando el título la tiene
     legacyCover: !!item.legacyCover, slug: item.id, uploadDate: null,
