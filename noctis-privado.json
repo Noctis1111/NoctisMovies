@@ -12009,15 +12009,15 @@
     "tasa": "",
     "musicFormat": "",
     "imax": "",
-    "emision": false,
-    "legacyCover": false,
-    "catalogSlug": "la-emperatriz-divorciada-2026-temporada-1-08-10-web-dl-4k-dovi-hdr10-multi-audio",
     "password": "DRK · DRAMA",
     "quality": "4K",
     "source": "WEB-DL",
     "audio": "Latino",
     "hdr": "hdr10",
-    "streaming": "disney-plus"
+    "streaming": "disney-plus",
+    "emision": false,
+    "legacyCover": false,
+    "catalogSlug": "la-emperatriz-divorciada-2026-temporada-1-08-10-web-dl-4k-dovi-hdr10-multi-audio"
   },
   {
     "id": "spider-man-2022-20th-anniversary-motion-picture-score-danny-elfman-2002-album-flac-16-bits-44-1-khz-mx5669i1-r4rfqi",
